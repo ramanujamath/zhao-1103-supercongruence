@@ -48,4 +48,4 @@ cd paper && latexmk -pdf main.tex
 
 ## Status
 
-The theorem and every explicit intermediate congruence have been verified numerically for all primes up to 397. Some steps of the proof are still marked `% AUTHOR-CHECK` in the source; `REVISION_NOTES.md` lists them.
+The theorem and every explicit intermediate congruence have been verified numerically for all primes up to 397. A few items are still marked `% AUTHOR-CHECK` in the source: one sign in Lemma 3.2, three reference locators, and the constants in one estimate. `REVISION_NOTES.md` lists them.

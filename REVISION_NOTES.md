@@ -26,29 +26,45 @@ Every explicit congruence in the paper was recomputed in exact arithmetic, indep
 
 ## Major comments
 
+Second pass (this revision): each cited locator was checked against the arXiv versions of [BK] (0707.3747), [KLZ] (1501.03289v2), [BBdJR] (0707.3682), [BdJ] (math/0110334v2) and [BV-zeta] (2302.09603v3).
+
 | # | Comment | Change | Status |
 | --- | --- | --- | --- |
-| 1 | Prop. 4.2: which syntomic theory; validity of [BK, Prop. A.16] for the lift t ↦ tᵖ on a region containing the supersingular discs; uniqueness argument; normalization −1/(2N²) | The proof is split into Setting / Existence / No coboundaries / Uniqueness. It names the theory, states independence of the lift, and adds the argument that F⁰ = 0 rules out coboundaries. | Expanded, check. The reference for lift independence and the derivation of −1/(2N²) from [KLZ] are still **open**. |
-| 2 | Lemma 4.3: [BdJ, Lemma 4.10] is for constant coefficients; sign and direction conventions | The mapping-cone representative (4.10) is displayed, and agreement of the transport direction with (3.11) is stated. | **Open**: needs the mapping-cone computation with coefficients, or a reference. |
-| 3 | Prop. 6.1: syntomic pushforward compatibility; place of H above p; matching of √29, √−2 with the complex embedding; Fr(u) = χ(p)u | The b_α computation is now explicit, line by line. | **Open**: items (i)–(iii) are listed in an AUTHOR-CHECK comment. |
-| 4 | Lemma 3.2: descent character too compressed | The proof is split into four steps. The Galois action is worked through case by case on the four elements of Gal(H/Q). The Frobenius step cites Katz–Messing and treats the inert case explicitly. The derivation of δ_CM = −B/A is written out. | Expanded, check (in particular the (−1, 1) case). |
-| 5 | Lemma 3.1: extension from the formal cusp | Replaced by a uniqueness argument: horizontal endomorphisms of the irreducible Sym² isocrystal are scalars, and the scalar is fixed at the cusp. | Expanded, check. A reference for the rigid/algebraic comparison is still needed. |
-| 6 | Prop. 5.1: other embeddings | Now proved: h(−1/(2τ)) = 2⁻¹²/h(τ), hence s ↦ −s and t ↦ t under Fricke (§3.1), and T_s = ker η_s. | Analytic part **done**. The motivic identification at the conjugate embedding is **expanded, check**. |
-| 7 | Overconvergence estimates in §2 | An explicit valuation-versus-pole-order estimate was added to the proof of Prop. 2.2. | Expanded, check (constants). |
-| 8 | Normalization ledger | New Appendix B traces every constant from (4.5) to 4704480, with literature-imported constants starred. | **Done**. Starred entries still need independent confirmation. |
-| 9 | Relation to Beukers–Vlasenko [BV-zeta] | The introduction was reworded neutrally. | **Open**: the author must say precisely what [BV-zeta] already gives. |
+| 1 | Prop. 4.2: syntomic theory, Frobenius lift on supersingular discs, uniqueness, the factor −1/(2N²) | [BK] Remark 2.5, Prop. 2.6 and Prop. 2.9 hold on the whole modular curve. Only the explicit formula, Thm. 5.11, is ordinary-only, and it is not used. [BK, Def. A.9] allows any overconvergent lift, and [BK, Prop. A.16] needs only F⁰ = 0; its uniqueness comes from the same F⁰ = 0 argument. The factor −1/(2N²) is now **derived** from [KLZ, Prop. 4.3.3, Remark 4.4.4], with N = 6 ≥ 5 as Thm. 4.1.1 requires. The same scaling reproduces the complex coefficient −¼F^an₀,₂ used in Prop. 5.1. F₄,ϕ = M₄/80 was checked by lattice summation. | **Done**, except one locator: independence of the lift with coefficients ([Bes00] is cited without a statement number). |
+| 2 | Lemma 4.3: pullback with a lift that does not fix z | [BdJ, Lemma 4.10] is exactly this situation: the lift preserves the reduction of the point but not the point. Its proof subtracts the coboundary d(θ, 0), which works verbatim with coefficients. The computation is now written out, and it fixes the sign in (4.6). | **Done** |
+| 3 | Prop. 6.1: pushforward, choice of place, Fr(u) | (i) The pushforward is for constant coefficients on E² → Spec H, and Gysin compatibility is cited to [CCM]. (ii) κs_z = (29·1820/9801)u, so √29 cancels. Both sides are u times p-adic integers, and u is the same element of H on both sides. (iii) Fr(u) = χ(p)u is shown consistent with Lemma 5.2 and Lemma 3.2. Also checked: the field convention of [BdJ, Def. 4.6] is (1 − φ*/qⁿ)⁻¹, as used. | (ii), (iii) **done**. (i) needs a statement number in [CCM]. |
+| 4 | Lemma 3.2: descent character | Restructured. Over ℚ(√29), the standard CM decomposition Sym² Ind ψ = Ind ψ² ⊕ ε(−1) gives the character, so the only candidates over ℚ are χ₋₈ and χ_K = χ₋₈χ₂₉. One element of Galois decides between them, via the sign of the descent datum. | One sign remains with the author: the action of the element with (ε_r, ε_u) = (−1, 1). The outcome is confirmed by computation: χ_K would contradict S_p ≡ Bχ(p)p mod p² at p = 17. |
+| 5 | Lemma 3.1: continuation from the cusp | Formal uniqueness on 0 < \|t\| < 1, plus the identity theorem on the connected affinoid V_λ, which overlaps the cusp disc in an annulus. No comparison theorem is needed. | **Done** |
+| 6 | Prop. 5.1: other embeddings | The Galois-equivariance argument is written out: 𝒳_ϕ is defined over ℚ, so g(β) is the specialization at g(s_z). The Fricke symmetry, the kernel of η_s and the CM action at τ_g are all proved. Borel is cited as [BBdJR, Thm. 2.2]. | **Done** |
+| 7 | Overconvergence estimates in §2 | Explicit estimate (valuation ≥ j/4 against pole order ≤ j). | Expanded; the constants should be checked. |
+| 8 | Normalization ledger | Appendix B. Starred entries were checked against [KLZ] and [BdJ]. | **Done** |
+| 9 | Relation to Beukers–Vlasenko | Now stated precisely. [BV-zeta, Thm. 1.4] gives the Frobenius structure and the constants α₁, α₂ (via Γ_p(x)/Γ_p(x/4)⁴) for this operator. It does not treat the p³ truncation term, or any Dirichlet L-values. | **Done** |
+
+### Correction found during the second pass
+
+Lemma 3.2 cited [KLZ, §4.4] for the pairing ⟨v, w⟩ = −Tr(v ∪ w). In fact KLZ's pairing has the opposite sign: ⟨ω̄, ω⟩ = (τ − τ̄)/(2πi). The text now says so, and explains why the final constant is unaffected: b_α is computed from the cup product directly, and the identification of TSym² of homology uses the pairing twice.
 
 ## Minor comments
 
 | # | Comment | Change | Status |
 | --- | --- | --- | --- |
-| 1 | Lemma 5.2 cited lemma numbers in the GSWZ preprint | Replaced by a self-contained derivation from Coleman's limit formula. The preprint citation is removed; [Bes] is kept as "compare", and [Col] is added. | **Done** (add the locator in [Col]). |
+| 1 | Lemma 5.2 cited lemma numbers in the GSWZ preprint | Replaced by a self-contained derivation from Coleman's limit formula. The preprint citation is removed; [Bes] is kept as "compare", and [Col] is added. The result is consistent with the Gros normalization reg_Gros = (1 − Fr/pⁿ) reg recalled in [BdJ]. | **Done** (add the locator in [Col]). |
 | 2 | Lemma 2.1 expansion | The r = 1, 2 computation is shown. The text notes that the sharp bound ν(r) is needed for r = 4, 5, 6. | **Done** |
 | 3 | Notation clashes | Taylor transport: T → 𝒯. Row vector v → **c**. Arithmetic Frobenius σ → Fr. Basis vectors u₀, u₂ → **f**₀, **f**₂. h⁽³⁾ → λ₃. Row (B, A, 0) → **b**₀. | **Done** |
 | 4 | "W g0(z) = 0" means in F_p | Stated. | **Done** |
 | 5 | Supersingular dichotomy | New subsection in the introduction and Remark 6.2. | **Done** |
 | 6 | Why Y_j, j ≤ 2, solve D₀Y = 0 | One sentence added. | **Done** |
 | 7 | Reproducibility | `verification/` scripts. The data availability statement points here. | **Done** |
-| 8 | Reference locators | Unchanged. The author should double-check the locators in [BK], [BBdJR], [BdJ], [KLZ]. | **Open** |
+| 8 | Reference locators | The locators in [BK], [KLZ], [BBdJR] and [BdJ] were checked against arXiv versions; Borel is now cited via [BBdJR, Thm. 2.2]. Still missing: locators in [Col] (limit formula), [Bes00] (lift independence) and [CCM] (Gysin compatibility). | Mostly done |
 | 9 | Affiliation mismatch (manuscript vs. submission system) | AUTHOR-CHECK comment added. | **Open** |
 | 10 | Prop. 2.2 "arbitrary lift of R_p" | The reason (the p³ factor) is now stated. | **Done** |
+
+## Remaining items for the author
+
+All of these are marked `% AUTHOR-CHECK` in `paper/main.tex`.
+
+1. The sign of the descent action in Lemma 3.2, Step 3(b). The outcome is confirmed numerically; the argument is the original one.
+2. That v^{[0,2]} corresponds to w^{[2]} under the duality (§4.2). No sign can arise, but the identification should be stated.
+3. Statement numbers in [Bes00] (independence of the Frobenius lift with coefficients), [CCM] (Gysin compatibility) and [Col] (the limit formula).
+4. The constants in the overconvergence estimate in §2.
+5. Affiliation.

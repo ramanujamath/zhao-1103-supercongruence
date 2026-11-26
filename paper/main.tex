@@ -107,11 +107,17 @@ modulo $p^3$ at split primes for elliptic curves with complex multiplication
 hypergeometric elliptic curves \cite[Theorem~2.1, Remark~2.2]{BRSTT}. The Frobenius method
 belongs to the general theory of deformations of hypergeometric equations; see
 \cite{BV-III}. Our period is the $n=3$ simplicial period of \cite[Theorem~1.4]{BV-zeta},
-after a fourth-power change of parameter, and that work studies the corresponding Frobenius
-structure constants.
-% AUTHOR-CHECK (referee comment 9): state precisely what [BV-zeta] gives for this family and
-% whether it already identifies the p^3 coefficient as a p-adic L-value, so that the new
-% contribution (the CM specialization and the supersingular case) is clearly delimited.
+after a fourth-power change of parameter. For $p>4$ that theorem gives a $p$-adic Frobenius
+structure for this operator over the $p$-adic completion of $\Z[t,1/D(t)]$. It also gives its
+structure constants $\alpha_1,\alpha_2$ in the standard basis at the MUM point, as Taylor
+coefficients of $\Gamma_p(x)/\Gamma_p(x/4)^4$, so they are expressed through $p$-adic zeta
+values. For an operator of order three these are all the constants, and the vanishing of the
+linear and quadratic Taylor coefficients of $H_p$ in Lemma~\ref{lem:Hp} is the corresponding
+statement in our normalization. The present paper needs two further ingredients that
+\cite{BV-zeta} does not treat. The first is the term of order $p^3$ in the first row of the
+Frobenius matrix, which comes from the truncation and is not a structure constant. The second
+is its value at the CM point, which produces a Dirichlet $L$-value rather than a $p$-adic zeta
+value.
 
 \subsection*{Ordinary and supersingular primes}
 The CM field here is $K=\Q(\sqrt{-58})$, and the relevant elliptic curve has supersingular
@@ -427,18 +433,21 @@ $\diag(p^2,p,1)=p^2\Phi(0)^{-1}$. Changing the lift from $q\mapsto q^p$ to $t\ma
 not change this value, because $\log\bigl(t(q)^p/t(q^p)\bigr)$ has zero constant term by
 \eqref{eq:periods}.
 
-\emph{Uniqueness.} Both $\mathcal{F}$ and $p^2\Phi^{-1}$ are horizontal, i.e.\ satisfy the
-transform of \eqref{eq:Phieq}, on the overconvergent good locus; for $p^2\Phi^{-1}$ this is
-Proposition~\ref{prop:Phi}. Hence $X=p^{-2}\mathcal{F}\Phi$ is a horizontal endomorphism of the
-overconvergent isocrystal underlying \eqref{eq:D0}. The monodromy of the family is Zariski
-dense in $SL_2$, so $\Sym^2$ is irreducible and, by the comparison between rigid and
-algebraic horizontal sections for this connection of geometric origin, its horizontal
-endomorphisms are scalars. Both matrices extend over the cusp in the logarithmic sense, and
-comparing values there gives $X=I$.
-% AUTHOR-CHECK (referee comment 5): this replaces the "formal identification extends" sentence.
-% Insert a reference for the rigid--algebraic comparison of horizontal endomorphisms used here.
-% The original formal-recursion argument (linear part X -> nX - NX + pXN invertible) can be kept
-% as an alternative proof of uniqueness on the cusp disc.
+\emph{The punctured cusp disc.} Both $\mathcal F$ and $p^2\Phi^{-1}$ satisfy the transform
+of \eqref{eq:Phieq} (the normalized inverse of a solution of \eqref{eq:Phieq} solves it
+again). On the punctured disc $0<|t|<1$ both are given by convergent expansions: $U(t)$ has
+integral coefficients, and the Tate-curve computation uses $q(t)$, which is a power series
+with $p$-integral coefficients. At positive degree $n$, the formal recursion for a solution
+has linear part $X\mapsto nX-NX+pXN$. This map is invertible because $X\mapsto-NX+pXN$ is
+nilpotent. So the value at $t=0$ determines the solution, and the two matrices agree on
+$0<|t|<1$.
+
+\emph{Continuation.} Let $V_\lambda=\{\lambda\le|t|\le\lambda^{-1},\ |a(t)|\ge\lambda\}$ with
+$\lambda<1$ close to $1$, a strict neighbourhood of the good locus on which $\Phi$ converges
+(Proposition~\ref{prop:Phi}) and on which $\mathcal F$ is defined. The difference
+$\mathcal F-p^2\Phi^{-1}$ is an analytic function on the connected affinoid $V_\lambda$. It
+vanishes on the open annulus $\lambda<|t|<1$, which lies in both domains. By the identity
+theorem it vanishes on $V_\lambda$.
 \end{proof}
 
 \subsection{The CM line}
@@ -484,8 +493,13 @@ Be_0+Ae_1=A(\omega\otimes\nu+\nu\otimes\omega).
 
 \emph{Step 2: the functional.} For $s=\pm s_z$ let $\alpha_s$ be the CM endomorphism acting
 by $\kappa$ on $\omega_s$. Write $C_s(v,w)=\Tr(v\cup w)$ with the complex orientation, and
-$\langle v,w\rangle_s=-C_s(v,w)$ \cite[Section~4.4]{KLZ}; on $\C/(\Z+\tau\Z)$ this gives
-$\langle dz,d\bar z\rangle_s=(\tau-\bar\tau)/(2\pi i)$. The symmetric functional
+$\langle v,w\rangle_s=-C_s(v,w)$. On $\C/(\Z+\tau\Z)$ this gives
+$\langle dz,d\bar z\rangle_s=(\tau-\bar\tau)/(2\pi i)$. This is the \emph{negative} of the
+pairing of \cite[Section~4.4]{KLZ}, where $\langle\bar\omega,\omega\rangle=(\tau-\bar\tau)/(2\pi i)$
+for $\omega=dz$. The sign never enters the final constant. First, the correspondence
+$\pi_*\gamma_\alpha^*$ is computed from $C$ directly, see \eqref{eq:balpha}. Second, the
+identification of $\TSym^2$ of the homology with symmetric tensors in $H^1$ uses the pairing
+twice, so the two signs cancel. The symmetric functional
 $b_s(v\otimes w)=\langle\alpha_s^*v,w\rangle_s$ is symmetric because $\alpha_s^\dagger=-\alpha_s$
 under the Rosati involution. It vanishes on the two pure eigensquares and is nonzero on the
 mixed line. Commutation with the isogeny and the degree-two formula for cup products give
@@ -494,19 +508,29 @@ $b_s\circ d_s=-b_{-s}$.
 \emph{Step 3: the Galois action.} For $g\in\operatorname{Gal}(\bar\Q/\Q)$ put
 $\varepsilon_r=g(r)/r$ and $\varepsilon_u=g(u)/u$, both in $\{\pm1\}$. Then $g$ carries
 $(E_{s_z},\alpha_{s_z})$ to $(E_{\varepsilon_rs_z},\varepsilon_r\varepsilon_u\alpha_{\varepsilon_rs_z})$.
-On the four elements of $\operatorname{Gal}(H/\Q)$:
-\begin{itemize}
-\item $(\varepsilon_r,\varepsilon_u)=(1,1)$: trivial action.
-\item $(1,-1)$: $\alpha\mapsto-\alpha$ on the same curve, so the mixed line is multiplied by $-1$.
-\item $(-1,1)$: the curve moves to $E_{-s_z}$ and $\alpha\mapsto-\alpha_{-s_z}$; after
-descent by $d_s$ the sign of $\alpha$ cancels against the sign in $b_s\circ d_s=-b_{-s}$, so the
-descended line is fixed.
-\item $(-1,-1)$: the product of the two previous cases, so the line is multiplied by $-1$.
-\end{itemize}
-Thus $g$ acts on the descended mixed line by $\varepsilon_u=\chi(g)$, times the cyclotomic
-character coming from $H^2_{\text{\'et}}(E,\Q_\ell)\cong\Q_\ell(-1)$.
-% AUTHOR-CHECK (referee comment 4): the case analysis above spells out the original one-line
-% argument. Please verify each case, in particular the (-1,1) case.
+There are two parts.
+
+(a) \emph{Over $\Q(r)$.} The curve $E_{s_z}$ is defined over $\Q(r)$ and has CM by $K$, so
+$H^1_{\text{\'et}}=\operatorname{Ind}^{\Q(r)}_{H}\psi$ for an algebraic Hecke character $\psi$
+of $H=K(r)$. The standard decomposition
+$\Sym^2\operatorname{Ind}\psi=\operatorname{Ind}\psi^2\oplus\varepsilon_{H/\Q(r)}\otimes\Q_\ell(-1)$
+shows that the mixed line carries $\varepsilon_{H/\Q(r)}\otimes\Q_\ell(-1)$. Here
+$\varepsilon_{H/\Q(r)}(g)=\varepsilon_u$ for $g$ fixing $r$, which is the restriction of $\chi$
+to $\operatorname{Gal}(\bar\Q/\Q(r))$. The quadratic characters of $G_\Q$ with this
+restriction are $\chi=\chi_{-8}$ and $\chi\chi_{29}=\chi_K$.
+
+(b) \emph{Extension to $\Q$.} Which of the two occurs is decided by one $g$ with
+$(\varepsilon_r,\varepsilon_u)=(-1,1)$. Such a $g$ moves the curve to $E_{-s_z}$ and sends
+$\alpha$ to $-\alpha_{-s_z}$. After descent by $d_s$, the sign of $\alpha$ cancels against the
+sign in $b_s\circ d_s=-b_{-s}$, so the descended line is fixed by $g$. Hence the character
+is $\chi$ and not $\chi_K$; that is, the descent datum twists $\chi_K$ by $\chi_{29}$.
+% AUTHOR-CHECK: part (b) is the original one-line argument. It is the only place where the
+% sign of the descent datum (the factor -1/2 in d_s) enters. Its outcome is confirmed by the
+% computations: with chi_K instead of chi, Prop. 3.3 would give S_p = B chi_K(p) p mod p^2,
+% which fails for p = 17, where chi(17) = 1 and chi_K(17) = -1.
+
+Thus $g$ acts on the descended mixed line by $\chi(g)$, times the cyclotomic character coming
+from $H^2_{\text{\'et}}(E,\Q_\ell)\cong\Q_\ell(-1)$.
 
 \emph{Step 4: Frobenius.} The mixed line is cut out of $H^1\otimes H^1$ by an algebraic
 correspondence (the eigenprojector of $\alpha\otimes\alpha$, composed with the descent). By
@@ -553,11 +577,12 @@ $p^j$. The first column of the Taylor matrix is
 Put $\mathbf{c}=(c_0,c_1,c_2)=\bvec_0\Phi(z)$. Column divisibility gives $c_1\in p\Z_p$ and
 $c_2\in p^2\Z_p$; the first component of \eqref{eq:eigen} then gives $c_0\in p\Z_p$, and
 consequently $Wg_0(z)=0$ in $\F_p$. Equations \eqref{eq:firstrow} and \eqref{eq:rows} give
-\[
-c_0\equiv S_p+p^3\frac{24z}{a(z)}(WR_p+Ag_2)(z)\pmod{p^4},\quad
-c_1\equiv p(Wg_1+Ag_0)(z)\pmod{p^2},\quad
+\begin{align*}
+c_0&\equiv S_p+p^3\frac{24z}{a(z)}(WR_p+Ag_2)(z)\pmod{p^4},\\
+c_1&\equiv p(Wg_1+Ag_0)(z)\pmod{p^2},\qquad
 c_2\equiv p^2(Wg_2+Ag_1)(z)\pmod{p^3}.
-\]
+\end{align*}
+
 Derivatives of a rational function of $t^p$ acquire a factor $p$, which explains their
 absence from the first congruence. Substituting in the first component of \eqref{eq:eigen}
 proves \eqref{eq:weighted}; the term $q_p^3Wg_0(z)/6$ vanishes. For the third component use
@@ -627,15 +652,31 @@ Rham representative
 \begin{equation}\label{eq:dRrep}
 \frac{M_4(q)}{160}\,w^{[2]}\frac{dq}{q},\qquad M_4(q)=\frac{4E_4(q^2)-E_4(q)}{3},
 \end{equation}
-with $E_4(q)=1+240\sum_{n\ge1}\sigma_3(n)q^n$. This is the normalization obtained from
-\cite[Theorem~4.1.1, Proposition~4.3.3]{KLZ} by multiplying the torsion class at full level $N$
-by $-1/(2N^2)$ and applying $\phi$. One may take $N=6$, so every prime considered is away from
-the auxiliary level. Concretely, one pulls the family back to the finite \'etale cover on which
-a basis of $E_s[6]$ is chosen; the classes there descend to the marked family because $\phi$
-is invariant under changes of auxiliary level structure. All motivic specializations below
-take place on the $s$-cover; no motivic descent through \eqref{eq:descent} is needed.
-% AUTHOR-CHECK (referee comment 1, last bullet): give the derivation of the factor -1/(2N^2)
-% from [KLZ] explicitly; it feeds directly into the constant 4704480 (Appendix B).
+with $E_4(q)=1+240\sum_{n\ge1}\sigma_3(n)q^n$.
+
+\emph{Derivation from \cite{KLZ}.} For $N\ge5$ and a nonzero torsion section $b$,
+\cite[Theorem~4.1.1]{KLZ} constructs $\mathrm{Eis}^k_{\mathrm{mot},b,N}$. By
+\cite[Proposition~4.3.3]{KLZ}, its de Rham realization on the Tate curve is
+$-N^kF_{k+2,b}\,v^{[0,k]}\otimes dq/q$. By \cite[Remark~4.4.4]{KLZ},
+\[
+F_{k+2,b}=F^{\mathrm{an}}_{k+2,0,b}=(-1)^{k}\frac{\Gamma(k+2)}{(2\pi i)^{k+2}}\sum_{(m,n)\ne(0,0)}\frac{e^{2\pi imb/N}}{(m\tau+n)^{k+2}}.
+\]
+For $k=2$ this is $\tfrac{3}{8\pi^4}\sum'e^{2\pi imb/N}(m\tau+n)^{-4}$. We take $N=6$ and
+define $\X$ as $-1/(2N^2)$ times $\sum_P\phi(P)\,\mathrm{Eis}^2_{\mathrm{mot},P,N}$, where $P$
+runs over $E[2]\setminus\{0\}$. Since $\phi=\tfrac13[\tfrac12]-\tfrac23[\tfrac\tau2]-\tfrac23[\tfrac{1+\tau}2]$, the
+characters $e(\langle P,(m,n)\rangle)$ combine to the Fourier character $c_\phi$ below. So the de
+Rham realization of $\X$ is $\tfrac12F_{4,\phi}\,v^{[0,2]}\otimes dq/q$, which is
+\eqref{eq:dRrep} once $F_{4,\phi}=M_4/80$ is shown. The same scaling applied to
+\cite[Proposition~4.4.5]{KLZ} gives the complex representative used in
+Proposition~\ref{prop:K}, so both realizations refer to the same class.
+% AUTHOR-CHECK: confirm that v^{[0,2]} (in TSym^2 of homology) corresponds to w^{[2]} under the
+% duality used here; two dual factors enter, so no sign arises (cf. Lemma 3.2, Step 2).
+
+Every prime considered is away from the auxiliary level $6$. Concretely, one pulls the family
+back to the finite \'etale cover on which a basis of $E_s[6]$ is chosen. The classes there
+descend to the marked family because $\phi$ is invariant under changes of auxiliary level
+structure. All motivic specializations below take place on the $s$-cover, so no motivic
+descent through \eqref{eq:descent} is needed.
 
 To check the analytic factor in \eqref{eq:dRrep}, write $E(\C)=\C/(\Z+\tau\Z)$ and $T_s=1/2$.
 The Fourier character of $\phi$ is
@@ -654,29 +695,38 @@ of $\X$ on the open locus $ta(t)\ne0$.
 \end{proposition}
 
 \begin{proof}
-\emph{Setting.} We work in syntomic cohomology with coefficients in admissible filtered
-overconvergent $F$-isocrystals, as in \cite[Section~2.1 and Appendix~A]{BK}, first on the
-full-level cover just described with the Gauss--Manin coefficient $\TSym^2H^1(\mathcal E)(3)$.
-Its comparison with rigid cohomology and its logarithmic extension at the cusps are those of
-\cite{BK}. We restrict the coefficient and the Eisenstein class to the open set $ta(t)\neq0$.
-The syntomic complex may be computed with any overconvergent Frobenius lift on a strict
-neighbourhood of the special fibre of this open set; different lifts give canonically
-quasi-isomorphic complexes. We use $t\mapsto t^p$, which is overconvergent on the region
-$|t|=|a(t)|=1$; this region contains all supersingular residue discs.
-% AUTHOR-CHECK (referee comment 1): confirm that [BK, Prop. A.16] (pair description) is stated
-% for an arbitrary overconvergent lift on this region, or add a reference for independence of
-% the lift (e.g. Besser's rigid syntomic cohomology).
+\emph{Setting.} We work in rigid syntomic cohomology with coefficients in admissible filtered
+overconvergent $F$-isocrystals, as in \cite[Section~2.1 and Appendix~A]{BK}. We work first on
+the full-level cover just described, with the Gauss--Manin coefficient
+$\TSym^2H^1(\mathcal E)(3)$. The results of \cite{BK} that we use hold on the whole modular
+curve: the de Rham--rigid comparison \cite[Remark~2.5]{BK}, the computation of syntomic
+cohomology \cite[Proposition~2.6]{BK}, and the characterization of the syntomic Eisenstein
+class as the unique class with a given de Rham realization \cite[Proposition~2.9]{BK}. Only the
+explicit formula \cite[Theorem~5.11]{BK} is restricted to the ordinary locus, and we do not
+use it. We restrict the coefficient and the Eisenstein class to the open set $ta(t)\neq0$.
 
-\emph{Existence.} By \cite[Proposition~A.16]{BK}, a class in $H^1$ of this complex is
-represented by a pair consisting of a rigid section $a_\rig$ and a de Rham form $a_\dR$ in the
-appropriate Hodge filtration step, related by \eqref{eq:syneq}. Here $F^0$ of
+\emph{Frobenius lift.} In \cite[Definition~A.9]{BK} an overconvergent Frobenius may be any lift
+of absolute Frobenius defined on a strict neighbourhood. We use $t\mapsto t^p$, which is such a
+lift on the region $|t|=|a(t)|=1$; this region contains every supersingular residue disc. The
+rigid syntomic cohomology groups do not depend on the choice of lift \cite{Bes00}. The
+explicit formulas of \cite[\S4.3]{BK} use the canonical lift on the ordinary locus, and we do
+not use them.
+% AUTHOR-CHECK: add the precise locator in [Bes00] (or in Bannai's work on syntomic
+% cohomology with coefficients) for independence of the Frobenius lift with coefficients.
+
+\emph{Existence.} By \cite[Proposition~A.16]{BK}, which assumes only an admissible filtered
+overconvergent $F$-isocrystal with $F^0=0$ and an overconvergent Frobenius in the above sense,
+a class in $H^1_{\mathrm{syn}}$ corresponds to a pair consisting of a rigid section $a_\rig$
+and a form $a_\dR$ with values in $F^{-1}$, related by \eqref{eq:syneq}. Here $F^0$ of
 $\TSym^2H^1(3)$ is zero and its degree $-1$ part contains $e_0$. Lemma~\ref{lem:xi} and
 \eqref{eq:syneq} give such a pair, and its de Rham component equals that of $\X$ by
 \eqref{eq:dRrep}.
 
 \emph{No coboundaries.} Coboundaries in the pair complex have the form
-$((1-\varphi)f,\nabla f)$ with $f\in F^0$. Since $F^0=0$, the de Rham form itself, not only its
-class, is an invariant of the syntomic class.
+$((1-\varphi)f,\nabla f)$ with $f\in F^0$. Since $F^0=0$, the degree-zero syntomic complex
+vanishes, and the representing pair is unique; this is the reason given in the proof of
+\cite[Proposition~A.16]{BK}. In particular the de Rham form itself, not only its class, is an
+invariant of the syntomic class.
 
 \emph{Uniqueness of $a_\rig$.} The difference of two rigid sections with the same de Rham
 form is a horizontal section of the symmetric-square connection on the chosen open set. By the
@@ -723,23 +773,32 @@ primitive of $a_\dR$ with $P(z)=0$. This construction does not evaluate the form
 solution $Y_3$ at $z$.
 
 Write $\varphi_C$ for Frobenius on coefficient sections using the lift $t\mapsto t^p$, and
-$\varphi_z$ for Frobenius on the fixed fibre, obtained by Taylor transport. Pulling back a pair
-$(a_\rig,a_\dR)$ along the point $i_z$ is computed by the mapping cone of the restriction map.
-A homotopy between the two Frobenius structures on $i_z^*$ is given by the local primitive $P$,
-and yields the representative
+$\varphi_z$ for Frobenius on the fixed fibre, obtained by Taylor transport. The lift does not
+fix $z$, but it preserves the reduction of $z$, because $z^p\equiv z\pmod p$. This is exactly
+the situation of \cite[Lemma~4.10]{BdJ}. There, for constant coefficients, the pullback of a
+syntomic class $(\omega,\varepsilon)$ to a subvariety $Y$ is computed from a form $\theta$ on
+the tube of $Y$ with $d\theta=\omega$: its image is the class of
+$\varepsilon-(1-\varphi^*)\theta$, up to the Tate twist. The proof subtracts the coboundary
+$d(\theta,0)$ from the restricted pair. It uses only the cone structure of the syntomic
+complex, so it applies verbatim to a coefficient object. In our notation and sign convention,
+$\nabla a_\rig=(1-\varphi_C)a_\dR$ by \eqref{eq:syneq}. On the residue disc of $z$, the local
+primitive $P$ satisfies $\nabla P=a_\dR$, and
+\[
+(a_\dR,a_\rig)-d(P,0)=\bigl(0,\;a_\rig-P+\varphi_CP\bigr).
+\]
+The second entry is horizontal, by the relation just recalled, so its value at $z$ is the
+class of the pullback. Since $P(z)=0$, that value is
 \begin{equation}\label{eq:cone}
-a_\rig(z)+(\varphi_CP)(z)-\varphi_z\bigl(P(z)\bigr).
+a_\rig(z)+(\varphi_CP)(z)=a_\rig(z)+(\varphi_CP)(z)-\varphi_z\bigl(P(z)\bigr).
 \end{equation}
-This is the local-primitive construction of \cite[Lemma~4.10]{BdJ}, applied to the coefficient
-direct summand. Changing $P$ by a horizontal section changes the last two terms by equal
-amounts, so \eqref{eq:cone} is independent of the choice. Here the last term vanishes, while
-\eqref{eq:Jrels} and Lemma~\ref{lem:geomfrob} give
+Changing $P$ by a horizontal section changes the last two terms by equal amounts, so
+\eqref{eq:cone} is independent of that choice. By \eqref{eq:Jrels} and
+Lemma~\ref{lem:geomfrob},
 $(\varphi_CP)(z)=\tfrac{p^{-3}}{160}Q\bigl(\Phi(z)y(z^p)\bigr)=\tfrac{p^{-3}}{160}Q\bigl(\Phi(z)I\bigr)$,
-with $Q$ evaluated at $t=z$. This proves the first assertion with the sign in \eqref{eq:I}.
-The direction $z\to z^p$ of $\Tt$ here is the same as in \eqref{eq:eigen}.
-% AUTHOR-CHECK (referee comment 2): [BdJ, Lemma 4.10] is stated for constant coefficients.
-% Give the mapping-cone computation with coefficients and explicit sign conventions, or a
-% reference that covers it.
+with $Q$ evaluated at $t=z$. Here $(\varphi_CP)(z)$ involves $P$ at $\varphi_C(z)=z^p$,
+transported back to the fibre at $z$. This proves the first assertion, with the positive sign
+in \eqref{eq:I}. The direction $z\to z^p$ of $\Tt$ is the one already fixed by
+\eqref{eq:eigen}.
 
 For the reductions use
 \[
@@ -844,17 +903,25 @@ $\sin(n\pi/4)+\sin(3n\pi/4)=\sqrt2\,\chi(n)$. Equations \eqref{eq:regbeta} and \
 give $\mathrm{reg}_\infty(\beta)=ru\,D(\tau_0)=12u\,L(2,\chi)=12\,\mathrm{reg}_\infty(c_H)$ at
 the distinguished embedding.
 
-It remains to check the other embeddings of $H$. Changing $r$ to $-r$ replaces $s_z$ by $-s_z$.
-By \eqref{eq:fricke} the point of the family over $-s_z$ is $-1/(2\tau_0)$, and the marked
-point is preserved because $T_{\pm s}$ is the kernel of $\eta_{\pm s}$; so the regulator at
-this embedding is $\kappa'D(-1/(2\tau_0))$ with $\kappa'=-\kappa$. Modular invariance of
-$\mathcal G$ gives $D(-1/(2\tau))=-D(\tau)$, so \eqref{eq:regbeta} is unchanged, as is $c_H$.
-Changing $u$ to $-u$ is complex conjugation, and both values change sign. The complete
-regulator vectors therefore agree, and Borel's rational injectivity theorem \cite{Bor}, in weight
-two as used in \cite[Section~4]{BBdJR}, proves the proposition.
-% AUTHOR-CHECK (referee comment 6): the analytic part (Fricke action on s and t, kernel of
-% eta_s) is now proved above; the claim that the specialized motivic class at the conjugate
-% embedding is computed by the same real-analytic function D should be justified explicitly.
+It remains to check the other embeddings of $H$. The family $(\mathcal E,T_s)\to S$, the
+distribution $\phi$, and hence $\X$, are defined over $\Q$. Specialization therefore commutes
+with Galois conjugation. For $g\in\operatorname{Gal}(H/\Q)$, the class $g(\beta)$ is obtained
+by the same construction from the point $g(s_z)=\varepsilon_rs_z$ and the endomorphism
+$g(\alpha)$, which acts on $\omega$ by $g(\kappa)$. Evaluating the regulator of $\beta$ at the
+embedding $\iota\circ g$ is the same as evaluating the regulator of $g(\beta)$ at $\iota$. So
+\eqref{eq:regbeta}, which holds at every point of the family uniformized by $\tau$, applies with
+$(\kappa,\tau_0)$ replaced by $(g(\kappa),\tau_g)$, where $s(\tau_g)=g(s_z)$.
+
+For $g$ with $\varepsilon_r=-1$, \eqref{eq:fricke} gives $\tau_g=-1/(2\tau_0)$. The marked
+point is preserved, because $T_{\pm s}$ is the kernel of $\eta_{\pm s}$. The lattice
+$\Z+\tau_g\Z$ is stable under multiplication by $\pm\sqrt{-58}$, and $g(\kappa)=-\kappa$.
+Modular invariance of $\mathcal G$ gives $D(-1/(2\tau))=-D(\tau)$, so the regulator at this
+embedding is $(-\kappa)(-D(\tau_0))=\kappa D(\tau_0)$. Also $g(c_H)=c_H$, because $c_H$ comes
+from $\Q(u)$ and $g(u)=u$. For $g$ with $\varepsilon_u=-1$, the embedding $\iota\circ g$ is
+complex conjugate to $\iota$ or to the previous one, and both regulator values change sign.
+The complete regulator vectors therefore agree. Borel's theorem \cite{Bor} states that the
+regulator embeds $K_3(H)$ modulo torsion as a lattice, so it is injective on
+$K_3^{(2)}(H)_\Q$ \cite[Theorem~2.2]{BBdJR}. This proves the proposition.
 \end{proof}
 
 \subsection{The finite cyclotomic endpoint}
@@ -941,16 +1008,28 @@ b_\alpha\Bigl(\frac{Q(\xi_\CM)}{160}\Bigr)=\frac{a(z)\kappa}{80As_z}\bigl(B(\xi_
 by \eqref{eq:D3id} and $s_z^2=a(z)$. By Proposition~\ref{prop:eis} and Lemma~\ref{lem:spec},
 this is the value at the rigid representative of the specialized class $\beta$.
 
-The graph correspondence commutes with the syntomic regulator, including pullback and proper
-pushforward; after pushforward the coefficient is $\Q(2)$. In the field convention of
-\cite[Definition~4.6]{BdJ}, a rigid representative $x$ corresponds to the element
-$(1-p^{-2}\Fr)^{-1}x$. Consequently the displayed value is $(1-p^{-2}\Fr)\,\mathrm{reg}_p(\beta)$.
-The local field is unramified at the primes considered.
-% AUTHOR-CHECK (referee comment 3): (i) give a reference for the compatibility of syntomic
-% pushforward with coefficients and the motivic pushforward; (ii) explain which place of H above
-% p is used and how the choice of sqrt(29), sqrt(-2) in Qp-bar matches the complex embedding of
-% Section 3.2 (H tensor Qp is not split when 29 is a non-residue mod p); (iii) check that the
-% resulting sign Fr(u) = chi(p) u is consistent with the eigenvalue chi(p) p of Lemma 3.2.
+\emph{Pushforward.} After specialization to the point, $\X$ lies in
+$H^3_{\mathrm{mot}}(E^2,\Q(3))$ with constant coefficients. The correspondence
+$\pi_*\gamma_\alpha^*$ is a composite of a pullback and the proper pushforward along the smooth
+projective map $E\to\operatorname{Spec}H$. The rigid syntomic regulator commutes with pullbacks
+and with Gysin maps for such morphisms \cite{CCM}. After pushforward the coefficient is $\Q(2)$.
+In the field convention of \cite[Definition~4.6]{BdJ}, a class represented by $(0,x)$
+corresponds to $(1-p^{-2}\Fr)^{-1}x$. Consequently the displayed value is
+$(1-p^{-2}\Fr)\,\mathrm{reg}_p(\beta)$. This agrees with the normalization of Gros recalled in
+\cite[\S1]{BdJ}, $\mathrm{reg}_{\mathrm{Gros}}=(1-\Fr/p^n)\,\mathrm{reg}$, which matches
+$\Li_2^{(p)}$ in Lemma~\ref{lem:endpoint}. The local field is unramified at the primes considered.
+% AUTHOR-CHECK: add the statement number in [CCM] for compatibility of the syntomic regulator
+% with the Gysin (proper pushforward) map.
+
+\emph{Choice of place.} The prefactor does not depend on how $H$ is embedded in
+$\bar\Q_p$. Indeed $\kappa s_z=ru\cdot1820r/9801=(29\cdot1820/9801)\,u$, so $\sqrt{29}$ enters
+only through $r^2$. Both sides of the identity below are $u$ times an element of $\Z_p$, so only
+the image of $u=\sqrt{-2}$ matters, and changing its sign negates both sides. The element $u$ here
+and the $u=\zeta+\zeta^3$ of Lemma~\ref{lem:endpoint} are the same element of $H$, because
+$\beta=12c_H$ is an identity in $K_3^{(2)}(H)_\Q$. When $\chi(p)=-1$, $\Q_p(u)$ is the
+unramified quadratic extension and $\Fr(u)=-u$. This agrees with Lemma~\ref{lem:endpoint},
+where $\Fr(\zeta+\zeta^3)=\zeta^p+\zeta^{3p}=\chi(p)(\zeta+\zeta^3)$. It is also compatible with
+Lemma~\ref{lem:CM}, whose eigenvalue $\chi(p)p$ concerns the $\Q$-rational descended line.
 
 By Proposition~\ref{prop:K} and Lemma~\ref{lem:endpoint},
 \[
@@ -1022,9 +1101,10 @@ in agreement with the table.
 Theorem~\ref{thm:main} tests only the product of the constants below, so we list each one with
 its source. The upper block is the complex side and the lower block the $p$-adic side; both
 must produce the same factor $12$ in Proposition~\ref{prop:K}. Starred entries are imported
-from the literature rather than computed here.
-% AUTHOR-CHECK (referee comment 8): each entry is taken from the text; please confirm the
-% sources of the starred entries independently.
+from the literature. Each was checked against the cited statement: \cite[Proposition~4.3.3,
+Remark~4.4.4, Proposition~4.4.5]{KLZ} with the scaling $-1/(2N^2)$ of \S\ref{sec:eis}, and
+\cite[Definition~4.6]{BdJ}. The identity $F_{4,\phi}=M_4/80$ was also checked numerically by
+direct lattice summation.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.25}
@@ -1082,6 +1162,8 @@ series and Katz measure, \emph{Amer. J. Math.} \textbf{132} (2010), 1609--1654,
 \bibitem{BBdJR} A.~Besser, P.~Buckingham, R.~de~Jeu, and X.-F.~Roblot, On the $p$-adic Beilinson
 conjecture for number fields, \emph{Pure Appl. Math. Q.} \textbf{5} (2009), 375--434,
 \url{https://doi.org/10.4310/PAMQ.2009.v5.n1.a12}.
+\bibitem{Bes00} A.~Besser, Syntomic regulators and $p$-adic integration I: rigid syntomic
+regulators, \emph{Israel J. Math.} \textbf{120} (2000), 291--334.
 \bibitem{BdJ} A.~Besser and R.~de~Jeu, The syntomic regulator for the $K$-theory of fields,
 \emph{Ann. Sci. \'Ec. Norm. Sup\'er. (4)} \textbf{36} (2003), 867--924,
 \url{https://doi.org/10.1016/j.ansens.2003.01.003}.
@@ -1100,6 +1182,9 @@ towards supercongruences, \emph{Int. Math. Res. Not. IMRN} 2023, no.~23, 20433--
 \bibitem{CDLNS} S.~Chisholm, A.~Deines, L.~Long, G.~Nebe, and H.~Swisher, $p$-adic analogues of
 Ramanujan type formulas for $1/\pi$, \emph{Mathematics} \textbf{1} (2013), 9--31,
 \url{https://doi.org/10.3390/math1010009}.
+\bibitem{CCM} B.~Chiarellotto, A.~Ciccioni, and N.~Mazzari, Cycle classes and the syntomic
+regulator, \emph{Algebra Number Theory} \textbf{7} (2013), 533--566; arXiv:1006.0132.
+% AUTHOR-CHECK: confirm the bibliographic data of [CCM].
 \bibitem{Col} R.~F.~Coleman, Dilogarithms, regulators and $p$-adic $L$-functions,
 \emph{Invent. Math.} \textbf{69} (1982), 171--208.
 % AUTHOR-CHECK: add the precise locator in [Col] for the limit formula used in Lemma 5.2.

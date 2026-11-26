@@ -107,3 +107,13 @@ tv = Fr(3, 7)
 J, thJ, M = mats(tv)
 R = [[thJ[i][j] + mm(tr(M), J)[i][j] + mm(J, M)[i][j] for j in range(3)] for i in range(3)]
 print('theta J + M^T J + J M =', R)
+
+# F_{4,phi} = M4/80 by direct lattice summation (Sec. 4.2), KLZ prefactor 3/(8 pi^4)
+def c_phi(m, n):
+    return (2 if m % 2 == 0 else 0) - 1/3 - (8/3 if (m % 2 == 0 and n % 2 == 0) else 0)
+for tau in (1j, 0.3 + 1.1j):
+    Nn = 200
+    s4 = sum(c_phi(m, n)/(m*tau + n)**4 for m in range(-Nn, Nn+1) for n in range(-Nn, Nn+1) if m or n)
+    q = cmath.exp(2j*pi*tau)
+    def E4c(q): return 1 + 240*sum(sum(d**3 for d in range(1, k+1) if k % d == 0)*q**k for k in range(1, 60))
+    print('tau=%s  F4phi=%s  M4/80=%s' % (tau, 3/(8*pi**4)*s4, (4*E4c(q*q) - E4c(q))/3/80))
