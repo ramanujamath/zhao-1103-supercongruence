@@ -591,11 +591,29 @@ $\Tt_{00}\equiv1$. Moreover $c_0\equiv S_p\pmod{p^3}$ by \eqref{eq:firstrow} and
 \begin{equation}\label{eq:sign}
 S_p\equiv\lambda_pB\pmod{p^3},
 \end{equation}
-and this step does not use the sign of $\lambda_p$. We apply \cite[Theorem~1]{CDLNS} with
-$d=4$, $\lambda_4=256z=9801^{-2}$ and $a=A/B$. Here $1-\lambda_4=a(z)=29\cdot1820^2/9801^2$, and
-the hypotheses hold for $p\nmid 2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot29\cdot1103$. The theorem
-gives $S_p\equiv\mathrm{sgn}\cdot(29/p)\,Bp\pmod{p^2}$, where $\mathrm{sgn}=1$ exactly when the
-reduction is ordinary, that is when $(-58/p)=1$. So
+and this step does not use the sign of $\lambda_p$.
+
+We now apply \cite[Theorem~1]{CDLNS} with $d=4$. Its summand is
+$\frac{(1/2)_k(1/4)_k(3/4)_k}{k!^3}\lambda_4^k(ak+1)$, and
+$(1/2)_k(1/4)_k(3/4)_k/k!^3=C_k\,256^{-k}$. So we take $\lambda_4=256z=9801^{-2}$ and $a=A/B$,
+which makes the sum $S_p/B$; Ramanujan's formula is the identity defining $a$ there. The
+hypotheses hold for $p\nmid 2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot29\cdot1103$:
+\begin{itemize}
+\item $\Q(\lambda_4)=\Q$ is totally real, and $|\lambda_4|<1$.
+\item $1-\lambda_4=29\cdot1820^2/9801^2$, so $\Q(\sqrt{1-\lambda_4})=\Q(r)$, which is
+unramified at $p\ne29$.
+\item The curve of \cite{CDLNS} is $E_4(\lambda_4)=\tilde E_4(t)\colon y^2=x(x^2+x+t/4)$ with
+$-4t(t-1)=\lambda_4$, so $t=(1\pm s_z)/2$. Its discriminant is $t^2(1-t)$. Since
+$N_{\Q(r)/\Q}(t)=N_{\Q(r)/\Q}(1-t)=\lambda_4/4$, the discriminant is a unit at
+$p\nmid2\cdot3\cdot11$.
+\item $\lambda_4$ and $a$ lie in $\Z_p^*$ for $p\nmid3\cdot11\cdot A\cdot B$, where
+$A=2\cdot5\cdot7\cdot13\cdot29$ and $B=1103$.
+\end{itemize}
+The curve $\tilde E_4((1+s)/2)$ has the same $j$-invariant as $E_s$ in \eqref{eq:family}, so the
+two are quadratic twists of each other, and $E_4(\lambda_4)$ has CM by $\Z[\kappa]$, the
+maximal order of $K$. The theorem gives $S_p\equiv\mathrm{sgn}\cdot(29/p)\,Bp\pmod{p^2}$, where
+$\mathrm{sgn}=1$ if and only if $E_4(\lambda_4)$ is ordinary at $p$. By Deuring's criterion this
+holds exactly when $p$ splits in $K$, i.e.\ when $(-58/p)=1$. So
 $\mathrm{sgn}\cdot(29/p)=(-58/p)(29/p)=\chi(p)$. Comparing with \eqref{eq:sign} modulo $p^2$
 gives $\lambda_p\equiv\chi(p)p\pmod{p^2}$, hence $\lambda_p=\chi(p)p$ since $p$ is odd. For
 $p=1103$, where $a\notin\Z_p$, \eqref{eq:sign} reads $S_p\equiv\pm p^2\pmod{p^3}$. Direct
