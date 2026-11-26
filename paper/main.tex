@@ -466,9 +466,10 @@ this action on differentials, and that action is faithful in characteristic zero
 discriminant, the curve has good reduction at all primes above $p>11$.
 
 \begin{lemma}\label{lem:CM}
-The line spanned by $Be_0+Ae_1$ is the mixed CM eigenspace. For an auxiliary prime $\ell\ne p$,
-the descent \eqref{eq:descent} gives this line the Galois character $\Q_\ell(-1)\otimes\chi$.
-Its crystalline Frobenius eigenvalue is $\chi(p)p$.
+The line spanned by $Be_0+Ae_1$ is the mixed CM eigenspace of the descended fibre at $t=z$.
+It is stable under crystalline Frobenius, with eigenvalue $\lambda_p\in\{p,-p\}$, and
+$\lambda_p=\chi(p)p$ whenever $(29/p)=1$. For every prime $p>11$ with $p\ne13,29$ one has
+$\lambda_p=\chi(p)p$; the sign is determined in Proposition~\ref{prop:weighted}.
 \end{lemma}
 
 \begin{proof}
@@ -519,26 +520,31 @@ $\varepsilon_{H/\Q(r)}(g)=\varepsilon_u$ for $g$ fixing $r$, which is the restri
 to $\operatorname{Gal}(\bar\Q/\Q(r))$. The quadratic characters of $G_\Q$ with this
 restriction are $\chi=\chi_{-8}$ and $\chi\chi_{29}=\chi_K$.
 
-(b) \emph{Extension to $\Q$.} Which of the two occurs is decided by one $g$ with
-$(\varepsilon_r,\varepsilon_u)=(-1,1)$. Such a $g$ moves the curve to $E_{-s_z}$ and sends
-$\alpha$ to $-\alpha_{-s_z}$. After descent by $d_s$, the sign of $\alpha$ cancels against the
-sign in $b_s\circ d_s=-b_{-s}$, so the descended line is fixed by $g$. Hence the character
-is $\chi$ and not $\chi_K$; that is, the descent datum twists $\chi_K$ by $\chi_{29}$.
-% AUTHOR-CHECK: part (b) is the original one-line argument. It is the only place where the
-% sign of the descent datum (the factor -1/2 in d_s) enters. Its outcome is confirmed by the
-% computations: with chi_K instead of chi, Prop. 3.3 would give S_p = B chi_K(p) p mod p^2,
-% which fails for p = 17, where chi(17) = 1 and chi_K(17) = -1.
+(b) \emph{Frobenius.} The mixed line is cut out of $H^1\otimes H^1$ by an algebraic
+correspondence, namely the eigenprojector of $\alpha\otimes\alpha$ composed with the descent,
+and this correspondence is defined over $\Q$ on the descended object. So the line is stable
+under crystalline Frobenius, which acts on it by a scalar $\lambda_p\in\Q_p$. By the
+crystalline--\'etale comparison for good reduction and Katz--Messing, Frobenius powers act by
+the values of the $\ell$-adic character. If $(29/p)=1$, then $\Fr_p$ lies in
+$\operatorname{Gal}(\bar\Q/\Q(r))$, and (a) gives $\lambda_p=\varepsilon_{H/\Q(r)}(\Fr_p)p=\chi(p)p$.
+If $(29/p)=-1$, then $\Fr_p^2$ is the Frobenius of the prime of $\Q(r)$ above $p$, which has
+norm $p^2$. Part (a) gives $\lambda_p^2=\chi(p^2)p^2=p^2$, so $\lambda_p=\pm p$. This holds
+for both split and inert $p$ in $K$: when $p$ is inert in $K$, Frobenius interchanges the two
+pure eigenlines but preserves the mixed one.
 
-Thus $g$ acts on the descended mixed line by $\chi(g)$, times the cyclotomic character coming
-from $H^2_{\text{\'et}}(E,\Q_\ell)\cong\Q_\ell(-1)$.
-
-\emph{Step 4: Frobenius.} The mixed line is cut out of $H^1\otimes H^1$ by an algebraic
-correspondence (the eigenprojector of $\alpha\otimes\alpha$, composed with the descent). By
-the crystalline--\'etale comparison for good reduction and Katz--Messing, crystalline Frobenius
-acts on it by the value of its $\ell$-adic character at $\Fr_p$, namely $\chi(p)p$. This holds
-for both split and inert $p$: when $p$ is inert in $K$, Frobenius interchanges the two pure
-eigenlines but preserves the mixed one.
+\emph{The sign.} Part (a) leaves two possible characters over $\Q$, $\chi$ and
+$\chi\chi_{29}=\chi_K$, and they differ exactly at the primes with $(29/p)=-1$. The sign is
+fixed by Proposition~\ref{prop:weighted}, which proves $\lambda_p=\chi(p)p$ for all primes
+considered. Hence the descended line has $\ell$-adic character $\chi\otimes\Q_\ell(-1)$.
 \end{proof}
+
+\begin{remark}\label{rem:descent}
+The sign can also be read off from the descent datum. An element $g$ with
+$(\varepsilon_r,\varepsilon_u)=(-1,1)$ moves the curve to $E_{-s_z}$ and sends $\alpha$ to
+$-\alpha_{-s_z}$. After descent by $d_s$, this sign of $\alpha$ cancels against the sign in
+$b_s\circ d_s=-b_{-s}$, so $g$ fixes the descended line, which gives $\chi$ rather than
+$\chi_K$. The proof does not depend on this argument.
+\end{remark}
 
 \subsection{The finite correction}
 Assume for the moment that $p\ne13,29$. Then $A$ and $a(z)$ are $p$-adic units. Put
@@ -564,7 +570,7 @@ lie in the same residue disc, where the connection is nonsingular. The crystalli
 the fixed fibre is $\Tt^{-1}\mathcal{F}(z)$, so its scaled inverse is $\Psi=\Phi(z)\Tt$. By
 Lemma~\ref{lem:CM}, the row $\bvec_0=(B,A,0)$ satisfies
 \begin{equation}\label{eq:eigen}
-\bvec_0\,\Phi(z)\,\Tt=\chi(p)p\,\bvec_0 .
+\bvec_0\,\Phi(z)\,\Tt=\lambda_p\,\bvec_0,\qquad \lambda_p\in\{p,-p\}.
 \end{equation}
 This identity also fixes the direction of transport.
 
@@ -576,7 +582,25 @@ $p^j$. The first column of the Taylor matrix is
 \]
 Put $\mathbf{c}=(c_0,c_1,c_2)=\bvec_0\Phi(z)$. Column divisibility gives $c_1\in p\Z_p$ and
 $c_2\in p^2\Z_p$; the first component of \eqref{eq:eigen} then gives $c_0\in p\Z_p$, and
-consequently $Wg_0(z)=0$ in $\F_p$. Equations \eqref{eq:firstrow} and \eqref{eq:rows} give
+consequently $Wg_0(z)=0$ in $\F_p$.
+
+\emph{The sign of $\lambda_p$.} Modulo $p^3$, the first component of \eqref{eq:eigen} reads
+$c_0\equiv\lambda_pB$, because $c_1\Tt_{10}$ and $c_2\Tt_{20}$ are divisible by $p^3$ and
+$\Tt_{00}\equiv1$. Moreover $c_0\equiv S_p\pmod{p^3}$ by \eqref{eq:firstrow} and
+\eqref{eq:rows}. Hence
+\begin{equation}\label{eq:sign}
+S_p\equiv\lambda_pB\pmod{p^3},
+\end{equation}
+and this step does not use the sign of $\lambda_p$. We apply \cite[Theorem~1]{CDLNS} with
+$d=4$, $\lambda_4=256z=9801^{-2}$ and $a=A/B$. Here $1-\lambda_4=a(z)=29\cdot1820^2/9801^2$, and
+the hypotheses hold for $p\nmid 2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot29\cdot1103$. The theorem
+gives $S_p\equiv\mathrm{sgn}\cdot(29/p)\,Bp\pmod{p^2}$, where $\mathrm{sgn}=1$ exactly when the
+reduction is ordinary, that is when $(-58/p)=1$. So
+$\mathrm{sgn}\cdot(29/p)=(-58/p)(29/p)=\chi(p)$. Comparing with \eqref{eq:sign} modulo $p^2$
+gives $\lambda_p\equiv\chi(p)p\pmod{p^2}$, hence $\lambda_p=\chi(p)p$ since $p$ is odd. For
+$p=1103$, where $a\notin\Z_p$, \eqref{eq:sign} reads $S_p\equiv\pm p^2\pmod{p^3}$. Direct
+computation gives $S_{1103}\equiv-1103^2\pmod{1103^3}$, so again $\lambda_p=-p=\chi(p)p$. From
+now on $\lambda_p=\chi(p)p$. Equations \eqref{eq:firstrow} and \eqref{eq:rows} give
 \begin{align*}
 c_0&\equiv S_p+p^3\frac{24z}{a(z)}(WR_p+Ag_2)(z)\pmod{p^4},\\
 c_1&\equiv p(Wg_1+Ag_0)(z)\pmod{p^2},\qquad
@@ -1095,6 +1119,11 @@ The right-hand sides of \eqref{eq:main} are then
 -1103\cdot29+27\cdot29^3\equiv626516\pmod{29^4},
 \]
 in agreement with the table.
+
+The same recursion with $p=1103$ gives $S_{1103}\equiv87223565646\pmod{1103^4}$, which agrees
+with the right-hand side of \eqref{eq:main}, where $\chi(1103)=-1$ and
+$L(-1100,\chi)\equiv182\pmod{1103}$. In particular $S_{1103}\equiv-1103^2\pmod{1103^3}$, which is
+the input used in Proposition~\ref{prop:weighted} at this prime.
 
 \section{Normalization ledger}\label{app:ledger}
 

@@ -1,7 +1,8 @@
 """Checks of Appendix A (p = 13, 29: interval sums, S_p, L-values) and of
 Lemma 5.2, eq. (5.5): Lambda_p(zeta) + Lambda_p(zeta^3) = u L(3-p, chi) mod p,
 computed in F_p[x]/(x^4 + 1) with zeta = x and u = zeta + zeta^3.
-Also checks the constant chain 960*A*9801/(29*1820) = 4704480 and
+Also checks p = 1103 (excluded from Chisholm-Deines-Long-Nebe-Swisher, used
+for the sign in Prop. 3.3) and the constant chain 960*A*9801/(29*1820) = 4704480 and
 24 z 4704480 = 5/1089.
 
 Plain Python 3, no dependencies. Run: python3 check_appendix_and_endpoint.py
@@ -72,8 +73,17 @@ def endpoint(lo=17, hi=300):
         ok &= lhs == [c * L % p for c in [0, 1, 0, 1]]
     print(f"(5.5) for {lo} <= p <= {hi}:", "OK" if ok else "FAIL")
 
+def prime_1103():
+    from check_congruences import S_mod, chi
+    p = 1103; M = p**4
+    S = S_mod(p); L = L3p_mod(p)
+    rhs = (B*chi(p)*p - 5*pow(1089, -1, M)*p**3*L) % M
+    print(f"p=1103: S_p={S}, RHS={rhs}, L(3-p)={L},", "OK" if S == rhs else "FAIL",
+          "| S_p mod p^3 = -p^2:", S % p**3 == (-p*p) % p**3)
+
 if __name__ == "__main__":
     appendix()
+    prime_1103()
     endpoint()
     print("960*A*9801/(29*1820) =", Fraction(960 * A * 9801, 29 * 1820))
     print("24 z * 4704480 == 5/1089:", Fraction(24 * 4704480, 396**4) == Fraction(5, 1089))
